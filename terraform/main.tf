@@ -221,7 +221,7 @@ resource "aws_db_instance" "blog_rds" {
   allocated_storage      = 20
   storage_type           = "gp2"
   engine                 = "postgres"
-  engine_version         = "15.7"
+  engine_version         = "14.23"
   instance_class         = var.db_instance_class
   db_name                = var.db_name
   username               = var.db_username
@@ -327,10 +327,10 @@ resource "aws_launch_template" "blog_lt" {
 # Target Group
 # ----------------------------------------------------------
 resource "aws_lb_target_group" "blog_tg" {
-  name     = "${var.project_name}-tg"
-  port     = 5173
-  protocol = "HTTP"
-  vpc_id   = aws_vpc.blog_vpc.id
+  name_prefix = "${var.project_name}-tg-"
+  port        = 5173
+  protocol    = "HTTP"
+  vpc_id      = aws_vpc.blog_vpc.id
 
   health_check {
     enabled             = true
@@ -353,7 +353,7 @@ resource "aws_lb_target_group" "blog_tg" {
 # Application Load Balancer (ALB)
 # ----------------------------------------------------------
 resource "aws_lb" "blog_alb" {
-  name               = "${var.project_name}-alb"
+  name_prefix        = "${var.project_name}-alb-"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
@@ -382,7 +382,7 @@ resource "aws_lb_listener" "http_listener" {
 # Auto Scaling Group (ASG)
 # ----------------------------------------------------------
 resource "aws_autoscaling_group" "blog_asg" {
-  name                = "${var.project_name}-asg"
+  name_prefix         = "${var.project_name}-asg-"
   desired_capacity    = var.asg_desired_capacity
   max_size            = var.asg_max_size
   min_size            = var.asg_min_size
@@ -395,13 +395,11 @@ resource "aws_autoscaling_group" "blog_asg" {
     version = "$Latest"
   }
 
-  tags = [
-    {
-      key                 = "Name"
-      value               = "${var.project_name}-asg-instance"
-      propagate_at_launch = true
-    }
-  ]
+  tag {
+    key                 = "Name"
+    value               = "${var.project_name}-asg-instance"
+    propagate_at_launch = true
+  }
 }
 
 # ----------------------------------------------------------
