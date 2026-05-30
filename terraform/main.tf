@@ -327,7 +327,7 @@ resource "aws_launch_template" "blog_lt" {
 # Target Group
 # ----------------------------------------------------------
 resource "aws_lb_target_group" "blog_tg" {
-  name_prefix = "${var.project_name}-tg-"
+  name_prefix = "bw-tg-"
   port        = 5173
   protocol    = "HTTP"
   vpc_id      = aws_vpc.blog_vpc.id
@@ -353,7 +353,7 @@ resource "aws_lb_target_group" "blog_tg" {
 # Application Load Balancer (ALB)
 # ----------------------------------------------------------
 resource "aws_lb" "blog_alb" {
-  name_prefix        = "${var.project_name}-alb-"
+  name_prefix        = "bw-al-"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
@@ -382,7 +382,7 @@ resource "aws_lb_listener" "http_listener" {
 # Auto Scaling Group (ASG)
 # ----------------------------------------------------------
 resource "aws_autoscaling_group" "blog_asg" {
-  name_prefix         = "${var.project_name}-asg-"
+  name_prefix         = "bw-as-"
   desired_capacity    = var.asg_desired_capacity
   max_size            = var.asg_max_size
   min_size            = var.asg_min_size
