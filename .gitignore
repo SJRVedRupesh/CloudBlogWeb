@@ -1,0 +1,36 @@
+# Node modules
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+
+# Build files
+dist/
+build/
+
+# Logs
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+.terraform/
+terraform/.terraform/
+terraform/*.tfstate*
+terraform.tfvars
+*.tfvars
+.terraform.lock.hcl
+
+# Keys
+*.pem
+
+# Docker
+docker-data/

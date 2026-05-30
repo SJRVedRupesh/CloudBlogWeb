@@ -1,0 +1,5 @@
+{
+  "ImageId": "ami-0d44bc7796c1fdb03",
+  "InstanceType": "t2.micro",
+  "SecurityGroupIds": ["sg-0c28dccfceb4ae413"]
+}

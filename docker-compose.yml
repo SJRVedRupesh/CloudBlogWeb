@@ -1,0 +1,39 @@
+version: '3.9'
+
+services:
+
+  backend:
+
+    build:
+      context: ./backend
+
+    container_name: blog-backend
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      PORT: 5000
+      DB_HOST: blog-postgres-db.czyuwkiqkzc2.ap-south-1.rds.amazonaws.com
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: Priyanka009
+      DB_NAME: blogdb
+      JWT_SECRET: mysecretkey
+
+    restart: always
+
+  frontend:
+
+    build:
+      context: ./frontend
+
+    container_name: blog-frontend
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - backend
+
+    restart: always
